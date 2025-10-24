@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-user-id-to-subscribers
+      author: admin
+      changes:
+        - addColumn:
+            tableName: subscribers
+            columns:
+              - column:
+                  name: user_id
+                  type: UUID
+                  remarks: Link to user
+                  constraints:
+                    nullable: true
+        - createIndex:
+            tableName: subscribers
+            indexName: idx_subscribers_user_id
+            columns:
+              - column:
+                  name: user_id
+      rollback:
+        - dropIndex:
+            indexName: idx_subscribers_user_id
+            tableName: subscribers
+        - dropColumn:
+            tableName: subscribers
+            columnName: user_id

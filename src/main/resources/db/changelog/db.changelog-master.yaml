@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/2025/09/24-01-create-tables.yaml
+  - include:
+      file: db/changelog/2025.10/20-01-add-user-id-to-subscribers.yaml

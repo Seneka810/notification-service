@@ -1,0 +1,279 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1758709063738-1
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_events
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: scheduled_for
+                  type: DATETIME
+              - column:
+                  constraints:
+                    nullable: false
+                  name: summary
+                  type: VARCHAR(1024)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: topic
+                  type: VARCHAR(64)
+            tableName: events
+  - changeSet:
+      id: 1758709063738-2
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_notification_logs
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: notification_status
+                  type: VARCHAR(64)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: task_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: retry_count
+                  type: INT
+            tableName: notification_logs
+  - changeSet:
+      id: 1758709063738-3
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: settings_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: channel
+                  type: VARCHAR(32)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: channel_address
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: channel_enabled
+                  type: BOOLEAN
+            tableName: subscriber_channels
+  - changeSet:
+      id: 1758709063738-4
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_subscriber_settings
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: subscriber_id
+                  type: UUID
+            tableName: subscriber_settings
+  - changeSet:
+      id: 1758709063738-5
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: settings_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: topic
+                  type: VARCHAR(64)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: topic_enabled
+                  type: BOOLEAN
+            tableName: subscriber_topic_settings
+  - changeSet:
+      id: 1758709063738-6
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_subscribers
+                  name: id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: first_name
+                  type: VARCHAR(128)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: middle_name
+                  type: VARCHAR(128)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: last_name
+                  type: VARCHAR(128)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: DATETIME
+              - column:
+                  name: updated_at
+                  type: DATETIME
+            tableName: subscribers
+  - changeSet:
+      id: 1758709063738-7
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_tasks
+                  name: idempotency_key
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: notification_scheduled_for
+                  type: DATETIME
+              - column:
+                  constraints:
+                    nullable: false
+                  name: content
+                  type: VARCHAR(2048)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: recipient_first_name
+                  type: VARCHAR(128)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: recipient_middle_name
+                  type: VARCHAR(128)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: recipient_last_name
+                  type: VARCHAR(128)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: recipient_address
+                  type: VARCHAR(255)
+            tableName: tasks
+  - changeSet:
+      id: 1758709063738-8
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: task_id
+            constraintName: uc_notification_logs_task
+            tableName: notification_logs
+  - changeSet:
+      id: 1758709063738-9
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: subscriber_id
+            constraintName: uc_subscriber_settings_subscriber
+            tableName: subscriber_settings
+  - changeSet:
+      id: 1758709063738-10
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: task_id
+            baseTableName: notification_logs
+            constraintName: FK_NOTIFICATION_LOGS_ON_TASK
+            referencedColumnNames: idempotency_key
+            referencedTableName: tasks
+  - changeSet:
+      id: 1758709063738-11
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: subscriber_id
+            baseTableName: subscriber_settings
+            constraintName: FK_SUBSCRIBER_SETTINGS_ON_SUBSCRIBER
+            onDelete: CASCADE
+            referencedColumnNames: id
+            referencedTableName: subscribers
+  - changeSet:
+      id: 1758709063738-12
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: settings_id
+            baseTableName: subscriber_channels
+            constraintName: fk_subscriber_channels_on_subscriber_settings
+            referencedColumnNames: id
+            referencedTableName: subscriber_settings
+  - changeSet:
+      id: 1758709063738-13
+      author: stanislavkordyk
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: settings_id
+            baseTableName: subscriber_topic_settings
+            constraintName: fk_subscriber_topic_settings_on_subscriber_settings
+            referencedColumnNames: id
+            referencedTableName: subscriber_settings
+
